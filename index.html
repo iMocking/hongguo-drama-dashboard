@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>红果短剧数据驾驶舱 · 优化版</title>
+</head>
+<body class="h-screen overflow-hidden font-sans antialiased">
+  <div id="app" data-viewport-mode="app-shell">
+
+    <!-- ============ Header 顶部导航 ============ -->
+    <header class="hg-header hg-entrance">
+      <div class="hg-header-left">
+        <button id="mobile-menu-btn" class="hg-mobile-toggle" aria-label="切换菜单" type="button" aria-expanded="false">
+          <i data-lucide="menu" class="h-6 w-6"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-glow">
+            <i data-lucide="play-circle" class="h-6 w-6"></i>
+          </div>
+          <div class="hg-title-block">
+            <h1>红果短剧数据驾驶舱</h1>
+            <span class="hg-subtitle">Hongguo Short Drama Data Cockpit</span>
+            <span class="hg-scan-line"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hg-header-right">
+        <div class="hg-datetime" id="header-datetime">2026-08-22 14:32:10</div>
+        <div class="hg-gold-bar-vertical h-8 hg-only-desktop"></div>
+        <div class="hg-kpi-row hg-only-desktop">
+          <div class="hg-kpi-item">
+            <span class="hg-kpi-value" data-count-up="82.6" data-suffix="亿" data-key="totalPlays">0</span>
+            <span class="hg-kpi-label">总播放量</span>
+          </div>
+          <div class="hg-kpi-item">
+            <span class="hg-kpi-value" data-count-up="1247" data-suffix="万" data-key="todayAdded">0</span>
+            <span class="hg-kpi-label">今日新增</span>
+          </div>
+          <div class="hg-kpi-item">
+            <span class="hg-kpi-value" data-count-up="36" data-suffix="" data-key="hotSeries">0</span>
+            <span class="hg-kpi-label">热播剧集</span>
+          </div>
+          <div class="hg-kpi-item">
+            <span class="hg-kpi-value" data-count-up="342" data-suffix="" data-key="cities">0</span>
+            <span class="hg-kpi-label">覆盖城市</span>
+          </div>
+        </div>
+        <button id="refresh-kpi-btn" class="hg-icon-btn" type="button" aria-label="刷新数据" title="刷新数据">
+          <i data-lucide="refresh-cw" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Main Grid 三栏主区 ============ -->
+    <main class="hg-main-grid" data-scroll-region="primary" id="main-grid">
+
+      <!-- ===== 左栏 ===== -->
+      <aside class="hg-col-left">
+        <section id="section-themes" class="hg-panel hg-entrance">
+          <div class="hg-panel-header">
+            <span class="hg-panel-title">题材分布</span>
+            <span class="hg-panel-tag">实时</span>
+          </div>
+          <div id="themes-chart" class="hg-chart"></div>
+        </section>
+
+        <section id="section-heat" class="hg-panel hg-entrance">
+          <div class="hg-panel-header hg-panel-header--with-tabs">
+            <span class="hg-panel-title">热度趋势</span>
+            <div class="hg-tabs" role="tablist" data-tab-group="heat-range">
+              <button class="hg-tab is-active" type="button" data-tab-value="7d" role="tab">7天</button>
+              <button class="hg-tab" type="button" data-tab-value="30d" role="tab">30天</button>
+              <button class="hg-tab" type="button" data-tab-value="season" role="tab">本季</button>
+            </div>
+          </div>
+          <div id="heat-chart" class="hg-chart"></div>
+        </section>
+
+        <section id="section-styles" class="hg-panel hg-entrance">
+          <div class="hg-panel-header">
+            <span class="hg-panel-title">风格指标</span>
+          </div>
+          <div id="styles-chart" class="hg-chart"></div>
+        </section>
+      </aside>
+
+      <!-- ===== 中栏 ===== -->
+      <section class="hg-col-center">
+        <div id="section-china-map" class="hg-panel hg-entrance">
+          <div class="hg-panel-header hg-panel-header--with-tabs">
+            <span class="hg-panel-title">中国地区用户分布热力图</span>
+            <div class="hg-tabs hg-only-desktop" role="tablist" data-tab-group="map-mode">
+              <button class="hg-tab is-active" type="button" data-tab-value="heat" role="tab">省级热力</button>
+              <button class="hg-tab" type="button" data-tab-value="cities" role="tab">城市分布</button>
+            </div>
+          </div>
+          <div class="hg-map-stage">
+            <div id="china-map-chart" class="hg-chart"></div>
+          </div>
+          <div class="hg-map-legend hg-only-desktop" id="map-legend"></div>
+        </div>
+
+        <div class="hg-city-kpi-row hg-entrance" id="city-kpi-row">
+          <button class="hg-city-kpi" type="button" data-city="北京" data-city-value="2840" data-suffix="万">
+            <span class="hg-city-name">北京</span>
+            <span class="hg-city-value" data-count-up="2840" data-suffix="万">0</span>
+          </button>
+          <button class="hg-city-kpi" type="button" data-city="上海" data-city-value="2615" data-suffix="万">
+            <span class="hg-city-name">上海</span>
+            <span class="hg-city-value" data-count-up="2615" data-suffix="万">0</span>
+          </button>
+          <button class="hg-city-kpi" type="button" data-city="广州" data-city-value="1980" data-suffix="万">
+            <span class="hg-city-name">广州</span>
+            <span class="hg-city-value" data-count-up="1980" data-suffix="万">0</span>
+          </button>
+          <button class="hg-city-kpi" type="button" data-city="深圳" data-city-value="1905" data-suffix="万">
+            <span class="hg-city-name">深圳</span>
+            <span class="hg-city-value" data-count-up="1905" data-suffix="万">0</span>
+          </button>
+          <button class="hg-city-kpi" type="button" data-city="成都" data-city-value="1520" data-suffix="万">
+            <span class="hg-city-name">成都</span>
+            <span class="hg-city-value" data-count-up="1520" data-suffix="万">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== 右栏 ===== -->
+      <aside class="hg-col-right">
+        <section class="hg-panel hg-entrance">
+          <div class="hg-panel-header hg-panel-header--with-tabs">
+            <span class="hg-panel-title">TOP 热播短剧榜</span>
+            <div class="hg-tabs" role="tablist" data-tab-group="rank-sort">
+              <button class="hg-tab is-active" type="button" data-tab-value="heat" role="tab">按热度</button>
+              <button class="hg-tab" type="button" data-tab-value="plays" role="tab">按播放</button>
+            </div>
+          </div>
+          <div class="hg-rank-list no-scrollbar" id="rank-list"></div>
+        </section>
+
+        <section class="hg-panel hg-entrance">
+          <div class="hg-panel-header">
+            <span class="hg-panel-title">用户画像</span>
+          </div>
+          <div id="portrait-chart" class="hg-chart"></div>
+        </section>
+
+        <section class="hg-panel hg-entrance">
+          <div class="hg-panel-header">
+            <span class="hg-panel-title">实时动态</span>
+            <span class="hg-live-dot"></span>
+          </div>
+          <div class="hg-feed-wrap">
+            <div class="hg-feed-track" id="feed-track"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ============ Detail Drawer 剧集详情抽屉 ============ -->
+    <aside class="hg-drawer" id="detail-drawer" aria-hidden="true">
+      <div class="hg-drawer-backdrop" data-drawer-close></div>
+      <div class="hg-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <header class="hg-drawer-header">
+          <h2 id="detail-title">剧集详情</h2>
+          <button class="hg-icon-btn" type="button" data-drawer-close aria-label="关闭">
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </header>
+        <div class="hg-drawer-body" id="detail-body"></div>
+      </div>
+    </aside>
+
+    <!-- ============ Toast 提示 ============ -->
+    <div class="hg-toast-wrap" id="toast-wrap" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

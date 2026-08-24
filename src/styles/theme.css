@@ -1,0 +1,118 @@
+/* =================================================================
+ * 红果短剧数据驾驶舱 - 金棕系深色主题变量
+ * Hongguo Drama Dashboard — Golden Amber Dark Palette
+ * ================================================================= */
+
+:root {
+  /* ===== 基础色 ===== */
+  --hg-background: #0a0a0c;
+  --hg-foreground: #f5f0e6;
+
+  --hg-card: #141418;
+  --hg-card-foreground: #f5f0e6;
+  --hg-card-border: #2d2720;
+  --hg-card-glow: rgba(201, 145, 63, 0.08);
+
+  --hg-popover: #1a1814;
+  --hg-popover-foreground: #f5f0e6;
+
+  /* ===== 金棕主色 ===== */
+  --hg-primary: #c9913f;
+  --hg-primary-foreground: #1a1208;
+  --hg-primary-light: #e3b668;
+  --hg-primary-dark: #9a6d2e;
+
+  --hg-muted: #2a2520;
+  --hg-muted-foreground: #a89b88;
+
+  --hg-border: #3d3428;
+  --hg-input: #1c1914;
+  --hg-ring: #d4a34b;
+
+  --hg-surface: #141418;
+  --hg-surface-2: #1e1b16;
+  --hg-ink: #f5f0e6;
+  --hg-ink-2: #b8b0a0;
+  --hg-ink-3: #7a7468;
+  --hg-line: #3d3428;
+
+  /* ===== 状态色 ===== */
+  --hg-state-success: #4ade80;
+  --hg-state-warning: #fbbf24;
+  --hg-state-error: #f87171;
+  --hg-state-info: #60a5fa;
+
+  /* ===== 圆角 ===== */
+  --hg-radius-sm: 4px;
+  --hg-radius-md: 8px;
+  --hg-radius-lg: 12px;
+
+  /* ===== 阴影 ===== */
+  --hg-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.25);
+  --hg-shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --hg-shadow-glow: 0 0 24px rgba(201, 145, 63, 0.12);
+  --hg-shadow-panel-hover: 0 12px 28px -10px rgba(0, 0, 0, 0.3),
+                           0 0 24px rgba(201, 145, 63, 0.12),
+                           inset 0 0 0 1px rgba(201, 145, 63, 0.08);
+
+  /* ===== 字体 ===== */
+  --hg-font-sans: "HarmonyOS_Sans_SC", system-ui, sans-serif;
+  --hg-font-mono: "HarmonyOS_Sans_SC", "SF Mono", "Consolas", monospace;
+
+  /* ===== 布局尺寸 ===== */
+  --hg-header-height: 72px;
+  --hg-gap: 14px;
+  --hg-city-kpi-height: 76px;
+
+  /* ===== 动效时长 ===== */
+  --hg-duration-fast: 0.18s;
+  --hg-duration-base: 0.3s;
+  --hg-duration-slow: 0.5s;
+  --hg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 浅色主题（预留切换） */
+:root[data-theme="light"] {
+  --hg-background: #f7f3eb;
+  --hg-foreground: #1a1208;
+  --hg-card: #ffffff;
+  --hg-card-foreground: #1a1208;
+  --hg-card-border: #e5d9c0;
+  --hg-card-glow: rgba(201, 145, 63, 0.06);
+  --hg-popover: #fbf7ef;
+  --hg-popover-foreground: #1a1208;
+  --hg-muted: #efe6d2;
+  --hg-muted-foreground: #6b5d44;
+  --hg-border: #d8c8a3;
+  --hg-input: #f0e8d6;
+  --hg-surface: #fbf7ef;
+  --hg-surface-2: #f0e6d0;
+  --hg-ink: #1a1208;
+  --hg-ink-2: #4d3f2a;
+  --hg-ink-3: #8a7960;
+  --hg-line: #d8c8a3;
+}
+
+/* 金色装饰条 */
+.hg-gold-bar {
+  background: linear-gradient(90deg, transparent, var(--hg-primary) 30%, var(--hg-primary-light) 50%, var(--hg-primary) 70%, transparent);
+  height: 1px;
+  opacity: 0.6;
+}
+
+.hg-gold-bar-vertical {
+  background: linear-gradient(180deg, transparent, var(--hg-primary) 30%, var(--hg-primary-light) 50%, var(--hg-primary) 70%, transparent);
+  width: 1px;
+  opacity: 0.6;
+}
+
+/* 无滚动条样式 */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Lucide 图标容器 */
+[data-lucide] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

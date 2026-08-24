@@ -1,0 +1,169 @@
+/* =================================================================
+ * 红果短剧驾驶舱 - 响应式适配
+ *
+ * 断点：
+ *   - 大屏   > 1280px : 三栏 22% / 56% / 22%
+ *   - 平板   768–1280 : 二栏 中间+右
+ *   - 移动   < 768px : 单栏堆叠 + 抽屉式侧栏
+ * ================================================================= */
+
+/* ===== 平板 768 - 1280 ===== */
+@media (max-width: 1280px) {
+  :root {
+    --hg-header-height: 64px;
+    --hg-city-kpi-height: 72px;
+  }
+
+  .hg-title-block h1 { font-size: 19px; }
+  .hg-title-block .hg-subtitle { font-size: 11px; }
+
+  .hg-kpi-row { gap: 16px; }
+  .hg-kpi-value { font-size: 18px; }
+  .hg-kpi-label { font-size: 11px; }
+
+  .hg-main-grid {
+    grid-template-columns: minmax(0, 24%) minmax(0, 1fr) minmax(0, 24%);
+    gap: 10px;
+    padding: 0 10px 10px;
+  }
+
+  .hg-rank-row {
+    grid-template-columns: 24px 1fr 48px 60px;
+    gap: 8px;
+  }
+}
+
+/* ===== 移动端 < 768 ===== */
+@media (max-width: 767px) {
+  :root {
+    --hg-header-height: 56px;
+    --hg-gap: 10px;
+    --hg-city-kpi-height: 88px;
+  }
+
+  .hg-only-desktop { display: none !important; }
+  .hg-mobile-toggle { display: inline-flex; }
+
+  /* 头部简化 */
+  .hg-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .hg-title-block h1 { font-size: 16px; }
+  .hg-title-block .hg-subtitle { display: none; }
+  .hg-title-block::after { display: none; }
+
+  .hg-datetime {
+    font-size: 11px;
+    padding: 3px 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .hg-header-right {
+    gap: 8px;
+  }
+
+  .hg-icon-btn { width: 32px; height: 32px; }
+  .hg-mobile-toggle { width: 32px; height: 32px; }
+
+  /* 单栏堆叠 */
+  .hg-main-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 10px 10px;
+    overflow-y: auto;
+  }
+
+  .hg-col-left,
+  .hg-col-right {
+    overflow: visible;
+  }
+
+  /* 左右栏合并为竖向堆叠，每块独立高度 */
+  .hg-col-left > .hg-panel,
+  .hg-col-right > .hg-panel {
+    flex: 0 0 auto;
+    min-height: 220px;
+  }
+
+  #section-china-map { min-height: 320px; }
+
+  .hg-panel-header { padding: 10px 12px; }
+  .hg-panel-title { font-size: 14px; }
+
+  /* 城市 KPI 单行 2 列 */
+  .hg-city-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+    height: auto;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  .hg-city-kpi {
+    padding: 12px 8px;
+  }
+
+  .hg-city-value { font-size: 18px; }
+
+  /* Tab 缩小 */
+  .hg-tab {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  /* 排行榜行紧凑 */
+  .hg-rank-row {
+    grid-template-columns: 22px 1fr 42px 56px;
+    gap: 8px;
+    padding: 7px 4px;
+  }
+
+  .hg-rank-title { font-size: 12px; }
+  .hg-rank-heat { font-size: 11px; }
+
+  /* 详情抽屉 */
+  .hg-drawer-panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--hg-primary);
+  }
+
+  .hg-drawer-panel { transform: translateY(100%); }
+  .hg-drawer.is-open .hg-drawer-panel { transform: translateY(0); }
+
+  /* Toast 居中 */
+  .hg-toast-wrap { right: 8px; left: 8px; top: 64px; }
+  .hg-toast { max-width: none; }
+}
+
+/* ===== 超窄屏 < 380 ===== */
+@media (max-width: 379px) {
+  .hg-city-kpi-row { grid-template-columns: 1fr; }
+}
+
+/* ===== 高分屏优化 ===== */
+@media (min-width: 1600px) {
+  :root {
+    --hg-header-height: 80px;
+    --hg-gap: 18px;
+  }
+
+  .hg-title-block h1 { font-size: 26px; }
+  .hg-kpi-value { font-size: 26px; }
+  .hg-kpi-label { font-size: 14px; }
+}
+
+/* ===== 打印样式 ===== */
+@media print {
+  .hg-header,
+  .hg-drawer,
+  .hg-toast-wrap,
+  .hg-mobile-toggle,
+  .hg-icon-btn { display: none !important; }
+
+  #app { height: auto; overflow: visible; }
+  .hg-main-grid { overflow: visible; }
+  .hg-panel { break-inside: avoid; }
+}

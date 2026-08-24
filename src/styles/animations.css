@@ -1,0 +1,72 @@
+/* =================================================================
+ * 红果短剧驾驶舱 - 动画
+ * ================================================================= */
+
+/* 入场动画 */
+.hg-entrance {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: hg-panel-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hg-entrance:nth-child(1) { animation-delay: 0.08s; }
+.hg-entrance:nth-child(2) { animation-delay: 0.16s; }
+.hg-entrance:nth-child(3) { animation-delay: 0.24s; }
+.hg-entrance:nth-child(4) { animation-delay: 0.32s; }
+.hg-entrance:nth-child(5) { animation-delay: 0.40s; }
+.hg-entrance:nth-child(6) { animation-delay: 0.48s; }
+.hg-entrance:nth-child(7) { animation-delay: 0.56s; }
+
+@keyframes hg-panel-enter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 头部扫描线 */
+@keyframes hg-scan-line {
+  0%   { left: -40%; }
+  60%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+/* 实时动态无缝滚动 */
+@keyframes hg-feed-scroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* 实时指示灯 */
+@keyframes hg-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* 在线脉冲 */
+@keyframes hg-live-pulse {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* 图标自旋 */
+@keyframes hg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 进度条填充 */
+@keyframes hg-bar-fill {
+  from { width: 0; }
+}
+
+/* 响应式断点降级：在窄屏关掉部分装饰 */
+@media (prefers-reduced-motion: reduce) {
+  .hg-entrance,
+  .hg-feed-track,
+  .hg-scan-line,
+  .hg-live-dot::after,
+  .hg-panel-tag::before {
+    animation: none !important;
+  }
+  .hg-entrance {
+    opacity: 1;
+    transform: none;
+  }
+}
